@@ -7,7 +7,7 @@
 [![Install](https://img.shields.io/badge/Local%20Install-Zero-111827)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Endpoint: `https://mcp.duzz.ai/mcp`** · **Docs & overview: [duzz.ai/mcp](https://duzz.ai/mcp)**
+**Endpoint: `https://mcp.duzz.ai/mcp`** · **Devices MCP Hub: [duzz.ai/devices-mcp](https://duzz.ai/devices-mcp)** · **Benchmarks: [duzz.ai/benchmarks](https://duzz.ai/benchmarks)** · **Overview: [duzz.ai/mcp](https://duzz.ai/mcp)**
 
 > **How Duzz differs:** Rather than wrapping a single local OS with 36–47 upfront tools, Duzz unifies **4 surfaces in 1 Remote OAuth MCP Server** (real iOS 26/27, real Android, Cloud Windows GPU Desktop MCP, Chrome), packs the full live-device workflow into **2 tools (`console_fleet` + `console_drive`, `~1.1k` tokens)** inside the 324-tool registry, ships **zero-login Ed25519 presigned live embeds (`/links`) + animated Bezier cursor + multi-signal timeline**, and publishes fair audited `v2.1-fair` benchmarks.
 
@@ -22,7 +22,7 @@
 - **Real hardware + virtual devices in one endpoint:** Physical USB iPhones (iOS 26/27), physical Android phones, Windows GPU desktops (on-demand scale-to-zero, `$0/hr` idle; Tesla T4 live verified, L4 IaC template only (no live L4 E2E run yet)), Android emulators, iOS simulators, and Chrome browsers.
 - **Packed 2-tool workflow (`~1.1k` tokens for the pair inside the unified 324-tool registry):**
   - `console_fleet` — discover devices, start/batch-start/fork sessions, install APK/AAB/IPA/OPK/EXE/MSI/ZIP or URLs, mint presigned view/drive embed links, and release hardware.
-  - `console_drive` — execute validated multi-step UI batches (`tap`, `type`, `swipe`, `key_combo`, `wait_for_change`, `act_many`) and full telemetry/dev lanes (`vitals`, `audio`, `files_*`, `tunnel_*`, `checkpoint_*`, `script`, `contact_sheet`, `reset_app`, `takeover`/`release`) in **one call**. Accessible via `find_tools` / `call_tool` on `/mcp`.
+  - `console_drive` — execute validated multi-step UI batches (`tap`, `type`, `swipe`, `key_combo`, `wait_for_change`, `act_many`) and full telemetry/dev lanes (`vitals`, `audio`, `files_*`, `tunnel_*`, `checkpoint_*`, `script`, `contact_sheet`, `reset_app`, `takeover`/`release`) in **one call**. Both `console_fleet` and `console_drive` (plus `get_duzz_guide`) are exposed directly in the `/mcp` core toolset; additional granular tools remain available via `find_tools` / `call_tool`.
 - **Live `duzz/device_view` MCP App card:** Embeds `console.duzz.ai/embed/sessions/{id}` (WebRTC/WebCodecs H.264 stream with adaptive JPEG polling fallback) with animated Bezier agent cursor, tap ripples, UI tree, logs, network, and vitals tabs — zero login redirect via presigned scoped link. *(Clients like Cursor render standard image blocks rather than MCP App iframe cards.)*
 - **Stateful & agent-safe:** Checkpoints & parallel session fork, bidirectional file transfer, reverse localhost tunnels (cell-side TCP proxy + WebSocket relay `ws_url`, paired with a local relay client), sandboxed QuickJS scripting (`81 µs` local / `298 µs` cloud sandbox startup — not end-to-end MCP call RTT), and human/agent co-driving (`takeover` → HTTP `409 control_paused_by_human` → `release`).
 - **Normalized `0–1000` coordinate grid:** `(500, 500)` is always screen center across phones, tablets, browsers, and 4K desktops.
@@ -141,7 +141,10 @@ End the session when you're done.
 
 ## Related Links
 
-- Product & setup page: [duzz.ai/mcp](https://duzz.ai/mcp)
-- Security & vulnerability reporting: [SECURITY.md](SECURITY.md)
+- **Devices MCP Hub:** [duzz.ai/devices-mcp](https://duzz.ai/devices-mcp) · **MCP Overview:** [duzz.ai/mcp](https://duzz.ai/mcp) · **Audited Benchmarks (`v2.1-fair`):** [duzz.ai/benchmarks](https://duzz.ai/benchmarks)
+- **Surface Guides:** [Real iPhone for Claude](https://duzz.ai/real-iphone-for-claude) · [Android MCP for Claude](https://duzz.ai/android-mcp-claude) · [Cloud Windows GPU Desktop MCP](https://duzz.ai/windows-gpu-mcp)
+- **Client Guides:** [Cursor](https://duzz.ai/mcp-for-cursor) · [OpenAI Codex](https://duzz.ai/mcp-for-codex) · [Antigravity](https://duzz.ai/mcp-for-antigravity)
+- **Comparisons:** [vs Appium](https://duzz.ai/vs/appium) · [vs Mobilerun](https://duzz.ai/vs/mobilerun) · [vs Mobile MCP](https://duzz.ai/vs/mobile-mcp) · [vs BrowserStack](https://duzz.ai/vs/browserstack)
+- **Legal & Security:** [Security](https://duzz.ai/security) · [Privacy Policy](https://duzz.ai/privacy-policy) · [Terms of Use](https://duzz.ai/terms-of-use) · [SECURITY.md](SECURITY.md)
 - Contributing guidelines: [CONTRIBUTING.md](CONTRIBUTING.md)
 - License: [MIT](LICENSE)

@@ -7,7 +7,7 @@ Duzz MCP is designed so **credentials, API keys, and raw JWTs never enter chat t
 ## 1. Remote OAuth 2.1 + PKCE S256
 
 - **Protected Resource Endpoint:** `https://mcp.duzz.ai/mcp`
-- **Protected Resource Metadata (RFC 9728):** `https://mcp.duzz.ai/.well-known/oauth-protected-resource/mcp`
+- **Protected Resource Metadata (RFC 9728):** `https://mcp.duzz.ai/.well-known/oauth-protected-resource/mcp` (and root fallback `https://mcp.duzz.ai/.well-known/oauth-protected-resource`)
 - **Authorization Server:** `https://signin.duzz.ai/`
 - **Authorization Server Metadata (RFC 8414):** `https://signin.duzz.ai/.well-known/oauth-authorization-server`
 
@@ -57,4 +57,4 @@ Any human watching a live device session can click **Take Over** (or an agent ca
 - **Confirm irreversible in-app actions** (real payments, account deletions, sending messages to real users) before executing.
 - **Release hardware promptly** with `console_fleet(op="end", session_id="<uuid>")` when done. Sessions also enforce automatic idle timeouts (default 10 min without actions) and max TTLs (default 60 min, max 120 min).
 
-To report a security issue, see [SECURITY.md](../SECURITY.md).
+To report a security issue, see [SECURITY.md](../SECURITY.md). Legal & trust docs: [Security](https://duzz.ai/security) · [Privacy Policy](https://duzz.ai/privacy-policy) · [Terms of Use](https://duzz.ai/terms-of-use).
