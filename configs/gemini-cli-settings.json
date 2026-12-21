@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "duzz": {
+      "httpUrl": "https://mcp.duzz.ai/mcp"
+    }
+  }
+}

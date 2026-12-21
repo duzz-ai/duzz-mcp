@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "duzz": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.duzz.ai/mcp"
+      ]
+    }
+  }
+}

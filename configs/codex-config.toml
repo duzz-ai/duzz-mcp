@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml (or run: codex mcp add duzz --url https://mcp.duzz.ai/mcp)
+
+[mcp_servers.duzz]
+url = "https://mcp.duzz.ai/mcp"

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.duzz/devices",
+  "title": "Duzz MCP",
+  "description": "Drive real iPhones, Androids, browsers & Windows GPUs from any MCP client over Remote OAuth.",
+  "version": "1.0.0",
+  "websiteUrl": "https://duzz.ai/mcp",
+  "repository": {
+    "url": "https://github.com/duzz-ai/duzz-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.duzz.ai/mcp"
+    }
+  ]
+}
