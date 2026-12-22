@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">DUZZ Remote MCP Architecture</title>
+  <desc>Claude Code, Cursor, Codex, and Antigravity connect via Remote OAuth at mcp.duzz.ai/mcp using 2 packed tools (console_fleet and console_drive) to Real iPhone (iOS 26/27), Real Android, Windows GPU, and Chrome with live 60 FPS H.264/WebRTC video, UI Tree, Logs, Network, and Audio.</desc>
+  <defs>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <radialGradient id="limeGlowCenter" cx="44%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#c6ff3a" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#c6ff3a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#c6ff3a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlowRight" cx="88%" cy="46%" r="30%">
+      <stop offset="0%" stop-color="#347cda" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#347cda" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0e"/>
+      <stop offset="50%" stop-color="#070809"/>
+      <stop offset="100%" stop-color="#0c0e11"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16191e"/>
+      <stop offset="100%" stop-color="#101216"/>
+    </linearGradient>
+    <linearGradient id="mcpCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#191f13"/>
+      <stop offset="100%" stop-color="#0f120e"/>
+    </linearGradient>
+    <linearGradient id="antigravityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b78e7"/>
+      <stop offset="100%" stop-color="#a35ef0"/>
+    </linearGradient>
+    <linearGradient id="connectorLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4b5563" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#c6ff3a" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="connectorRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c6ff3a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c6ff3a"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c6ff3a" fill-opacity="0.9"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque card canvas (readable on both light and dark UIs) -->
+  <rect x="0" y="0" width="1200" height="630" rx="18" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1200" height="630" rx="18" fill="url(#dotGrid)"/>
+  <rect x="0" y="0" width="1200" height="630" rx="18" fill="url(#limeGlowCenter)"/>
+  <rect x="0" y="0" width="1200" height="630" rx="18" fill="url(#blueGlowRight)"/>
+  <!-- Outer hairline border -->
+  <rect x="1" y="1" width="1198" height="628" rx="17" fill="none" stroke="#262a31" stroke-width="2"/>
+  <!-- Top lime signature stripe -->
+  <rect x="48" y="0" width="128" height="3" rx="1.5" fill="#c6ff3a"/>
+
+  <!-- Top Brand Row -->
+  <g transform="translate(48, 30)">
+    <!-- Official DUZZ stacked square logo mark -->
+    <g transform="scale(0.105)">
+      <path d="M15,0 L63.6,0 C78.8,0 92.233,2.9 103.9,8.7 C115.567,14.5 124.633,22.667 131.1,33.2 C137.567,43.733 140.8,56 140.8,70 C140.8,84 137.567,96.267 131.1,106.8 C124.633,117.333 115.567,125.5 103.9,131.3 C92.233,137.1 78.8,140 63.6,140 L0,140 L0,15 C0,6.716 6.716,0 15,0 Z M62,113.4 C76,113.4 87.167,109.5 95.5,101.7 C103.833,93.9 108,83.333 108,70 C108,56.667 103.833,46.1 95.5,38.3 C87.167,30.5 76,26.6 62,26.6 L42.4,26.6 C36.877,26.6 32.4,31.077 32.4,36.6 L32.4,113.4 L62,113.4 Z" fill="#c6ff3a"/>
+      <path d="M213.15,142.4 C193.15,142.4 177.583,136.867 166.45,125.8 C155.317,114.733 149.75,98.933 149.75,78.4 L149.75,10 C149.75,4.477 154.227,0 159.75,0 L182.15,0 L182.15,77.2 C182.15,102.267 192.55,114.8 213.35,114.8 C223.483,114.8 231.217,111.767 236.55,105.7 C241.883,99.633 244.55,90.133 244.55,77.2 L244.55,10 C244.55,4.477 249.027,0 254.55,0 L276.55,0 L276.55,78.4 C276.55,98.933 270.983,114.733 259.85,125.8 C248.717,136.867 233.15,142.4 213.15,142.4 Z" fill="#c6ff3a"/>
+      <path transform="translate(0.3,159)" d="M122.4,123.6 L122.4,140 L10,140 C4.477,140 0,135.523 0,130 L0,122.607 C0,120.276 0.815,118.018 2.303,116.223 L63.212,42.784 C66.737,38.533 66.149,32.229 61.898,28.703 C60.104,27.215 57.846,26.4 55.514,26.4 L1.6,26.4 L1.6,10 C1.6,4.477 6.077,0 11.6,0 L109.4,0 C114.923,0 119.4,4.477 119.4,10 L119.4,17.4 C119.4,19.727 118.589,21.981 117.105,23.774 L56.345,97.226 C52.825,101.482 53.421,107.785 57.676,111.305 C59.469,112.789 61.723,113.6 64.05,113.6 L112.4,113.6 C117.923,113.6 122.4,118.077 122.4,123.6 Z" fill="#ffffff"/>
+      <path d="M278.65,282.6 L278.65,299 L166.25,299 C160.727,299 156.25,294.523 156.25,289 L156.25,281.607 C156.25,279.276 157.065,277.018 158.553,275.223 L219.462,201.784 C222.987,197.533 222.399,191.229 218.148,187.703 C216.354,186.215 214.096,185.4 211.764,185.4 L157.85,185.4 L157.85,169 C157.85,163.477 162.327,159 167.85,159 L265.65,159 C271.173,159 275.65,163.477 275.65,169 L275.65,176.4 C275.65,178.727 274.839,180.981 273.355,182.774 L212.595,256.226 C209.075,260.482 209.671,266.785 213.926,270.305 C215.719,271.789 217.973,272.6 220.3,272.6 L268.65,272.6 C274.173,272.6 278.65,277.077 278.65,282.6 Z" fill="#ffffff"/>
+    </g>
+    <text x="42" y="23" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2" fill="#ffffff">DUZZ</text>
+    <rect x="118" y="4" width="1" height="22" fill="#2f3540"/>
+    <text x="132" y="21" font-family="Menlo, SF Mono, monospace" font-size="12.5" fill="#9ca3af">mcp.duzz.ai/mcp</text>
+
+    <!-- Top right pill -->
+    <rect x="852" y="0" width="252" height="30" rx="15" fill="#172011" stroke="#c6ff3a" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="870" cy="15" r="4" fill="#c6ff3a"/>
+    <text x="883" y="19.5" font-family="Menlo, SF Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#c6ff3a">REMOTE OAUTH · ZERO SETUP</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="48" y="106" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.8" fill="#ffffff">One MCP. Real Devices. <tspan fill="#c6ff3a">Full-Stack Signals.</tspan></text>
+  <text x="48" y="135" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ca3af">Connect coding agents to live hardware over Streamable HTTP — zero local Appium, ADB, or Xcode setup.</text>
+
+  <!-- Column Headers -->
+  <text x="48" y="182" font-family="Menlo, SF Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#7c8594">01 · AGENTS</text>
+  <text x="308" y="182" font-family="Menlo, SF Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#c6ff3a">02 · REMOTE OAUTH</text>
+  <text x="632" y="182" font-family="Menlo, SF Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#7c8594">03 · LIVE TARGETS</text>
+  <text x="916" y="182" font-family="Menlo, SF Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#7c8594">04 · SYNCED TIMELINE</text>
+
+  <!-- Connectors: Column 1 -> Column 2 -->
+  <g fill="none" stroke="url(#connectorLeft)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M 248 232 C 276 232, 274 338, 304 338"/>
+    <path d="M 248 310 C 272 310, 276 346, 304 346"/>
+    <path d="M 248 388 C 272 388, 276 356, 304 356"/>
+    <path d="M 248 466 C 276 466, 274 364, 304 364"/>
+  </g>
+  <polygon points="306,351 297,345.5 297,356.5" fill="#c6ff3a"/>
+
+  <!-- Connectors: Column 2 -> Column 3 -->
+  <g fill="none" stroke="#c6ff3a" stroke-opacity="0.72" stroke-width="1.8" stroke-linecap="round">
+    <path d="M 576 338 C 604 338, 602 232, 626 232" marker-end="url(#arrowLime)"/>
+    <path d="M 576 346 C 598 346, 602 310, 626 310" marker-end="url(#arrowLime)"/>
+    <path d="M 576 356 C 598 356, 602 388, 626 388" marker-end="url(#arrowLime)"/>
+    <path d="M 576 364 C 604 364, 602 466, 626 466" marker-end="url(#arrowLime)"/>
+  </g>
+
+  <!-- Connectors: Column 3 -> Column 4 -->
+  <g fill="none" stroke="#3b424d" stroke-width="1.8" stroke-linecap="round">
+    <path d="M 872 232 C 896 232, 894 338, 912 338"/>
+    <path d="M 872 310 C 892 310, 894 346, 912 346"/>
+    <path d="M 872 388 C 892 388, 894 356, 912 356"/>
+    <path d="M 872 466 C 896 466, 894 364, 912 364"/>
+  </g>
+  <polygon points="914,351 905,345.5 905,356.5" fill="#2dd4bf"/>
+
+  <!-- Column 1: Agents -->
+  <g transform="translate(48, 200)">
+    <!-- Claude Code -->
+    <rect x="0" y="0" width="200" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <rect x="16" y="16" width="32" height="32" rx="8" fill="#d97757" fill-opacity="0.18" stroke="#d97757" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="32" cy="32" r="7" fill="#d97757"/>
+    <text x="60" y="30" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Claude Code</text>
+    <text x="60" y="48" font-family="Menlo, SF Mono, monospace" font-size="11" fill="#8b949e">CLI · Desktop</text>
+
+    <!-- Cursor -->
+    <rect x="0" y="78" width="200" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <rect x="16" y="94" width="32" height="32" rx="8" fill="#ffffff" fill-opacity="0.09" stroke="#e4e4e7" stroke-opacity="0.4" stroke-width="1"/>
+    <polygon points="32,102 40,106.5 40,114.5 32,119 24,114.5 24,106.5" fill="#e4e4e7"/>
+    <polygon points="32,102 40,106.5 32,111 24,106.5" fill="#ffffff"/>
+    <text x="60" y="108" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Cursor</text>
+    <text x="60" y="126" font-family="Menlo, SF Mono, monospace" font-size="11" fill="#8b949e">IDE Agent</text>
+
+    <!-- Codex -->
+    <rect x="0" y="156" width="200" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <rect x="16" y="172" width="32" height="32" rx="8" fill="#0d8f6f" fill-opacity="0.2" stroke="#56d1a8" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="25" y="181" width="14" height="14" rx="3.5" fill="none" stroke="#56d1a8" stroke-width="2.2"/>
+    <circle cx="32" cy="188" r="2.2" fill="#56d1a8"/>
+    <text x="60" y="186" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Codex</text>
+    <text x="60" y="204" font-family="Menlo, SF Mono, monospace" font-size="11" fill="#8b949e">OpenAI Agent</text>
+
+    <!-- Antigravity -->
+    <rect x="0" y="234" width="200" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <rect x="16" y="250" width="32" height="32" rx="8" fill="url(#antigravityGrad)" fill-opacity="0.22" stroke="#7c8ef5" stroke-opacity="0.6" stroke-width="1"/>
+    <path d="M32 258 L39 274 L32 270.5 L25 274 Z" fill="url(#antigravityGrad)"/>
+    <text x="60" y="264" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Antigravity</text>
+    <text x="60" y="282" font-family="Menlo, SF Mono, monospace" font-size="11" fill="#8b949e">Gemini · Custom</text>
+  </g>
+
+  <!-- Column 2: Remote OAuth Hub -->
+  <g transform="translate(308, 200)">
+    <!-- Soft outer glow -->
+    <rect x="-2" y="-2" width="272" height="302" rx="18" fill="none" stroke="#c6ff3a" stroke-opacity="0.16" stroke-width="6"/>
+    <rect x="0" y="0" width="268" height="298" rx="16" fill="url(#mcpCardGrad)" stroke="#c6ff3a" stroke-width="1.6"/>
+
+    <!-- Header chip -->
+    <rect x="18" y="18" width="164" height="24" rx="12" fill="#c6ff3a" fill-opacity="0.14" stroke="#c6ff3a" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="31" cy="30" r="3.5" fill="#c6ff3a"/>
+    <text x="41" y="34" font-family="Menlo, SF Mono, monospace" font-size="10.2" font-weight="700" letter-spacing="0.4" fill="#c6ff3a">OAUTH 2.1 · HTTPS</text>
+
+    <text x="18" y="72" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Remote MCP</text>
+
+    <!-- Endpoint URL Pill -->
+    <rect x="18" y="86" width="232" height="34" rx="8" fill="#090b08" stroke="#364226" stroke-width="1.2"/>
+    <circle cx="33" cy="103" r="3.5" fill="#4ade80"/>
+    <text x="46" y="108" font-family="Menlo, SF Mono, monospace" font-size="13.5" font-weight="700" fill="#e5f7b8">mcp.duzz.ai/mcp</text>
+
+    <!-- 2 packed tools label -->
+    <text x="18" y="147" font-family="Menlo, SF Mono, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#c6ff3a">2 PACKED TOOLS</text>
+
+    <!-- Tool 1 -->
+    <rect x="18" y="159" width="232" height="50" rx="10" fill="#131712" stroke="#334024" stroke-width="1.2"/>
+    <text x="32" y="181" font-family="Menlo, SF Mono, monospace" font-size="14" font-weight="700" fill="#c6ff3a">console_fleet</text>
+    <text x="32" y="198" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#a8b3a0">Discover, reserve &amp; share targets</text>
+
+    <!-- Tool 2 -->
+    <rect x="18" y="219" width="232" height="50" rx="10" fill="#131712" stroke="#334024" stroke-width="1.2"/>
+    <text x="32" y="241" font-family="Menlo, SF Mono, monospace" font-size="14" font-weight="700" fill="#c6ff3a">console_drive</text>
+    <text x="32" y="258" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#a8b3a0">Act, sense, inspect &amp; stream</text>
+
+    <text x="134" y="285" text-anchor="middle" font-family="Menlo, SF Mono, monospace" font-size="10" fill="#89987e">No API keys · Minimal context overhead</text>
+  </g>
+
+  <!-- Column 3: Devices -->
+  <g transform="translate(632, 200)">
+    <!-- Real iPhone -->
+    <rect x="0" y="0" width="240" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <!-- Phone silhouette with Dynamic Island -->
+    <rect x="19" y="11" width="24" height="42" rx="5.5" fill="#0d0f12" stroke="#c6ff3a" stroke-opacity="0.8" stroke-width="1.4"/>
+    <rect x="27" y="14.5" width="8" height="2.4" rx="1.2" fill="#4b5563"/>
+    <rect x="23" y="21" width="16" height="24" rx="2" fill="#1b2217"/>
+    <circle cx="31" cy="33" r="3.5" fill="#c6ff3a" fill-opacity="0.85"/>
+    <rect x="27" y="48.5" width="8" height="1.6" rx="0.8" fill="#6b7280"/>
+    <text x="58" y="30" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Real iPhone</text>
+    <text x="58" y="48" font-family="Menlo, SF Mono, monospace" font-size="11.5" fill="#c6ff3a">iOS 26 / 27 · USB</text>
+
+    <!-- Real Android -->
+    <rect x="0" y="78" width="240" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <!-- Android phone silhouette -->
+    <rect x="19" y="89" width="24" height="42" rx="4.5" fill="#0d0f12" stroke="#168f88" stroke-width="1.4"/>
+    <circle cx="31" cy="93.5" r="1.4" fill="#6b7280"/>
+    <rect x="22.5" y="98" width="17" height="26" rx="1.5" fill="#102120"/>
+    <path d="M27 112 L30 115 L35.5 108.5" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="58" y="108" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Real Android</text>
+    <text x="58" y="126" font-family="Menlo, SF Mono, monospace" font-size="11.5" fill="#5eead4">Physical fleet</text>
+
+    <!-- Windows GPU -->
+    <rect x="0" y="156" width="240" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <!-- Monitor silhouette -->
+    <rect x="14" y="171" width="34" height="24" rx="3" fill="#0d0f12" stroke="#60a5fa" stroke-width="1.4"/>
+    <rect x="18" y="175" width="12" height="16" rx="1" fill="#1a273b"/>
+    <rect x="32" y="175" width="12" height="7" rx="1" fill="#2563eb" fill-opacity="0.55"/>
+    <rect x="32" y="184" width="12" height="7" rx="1" fill="#1e3a5f"/>
+    <path d="M26 195 L36 195 M23 200 L39 200" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="58" y="186" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Windows GPU</text>
+    <text x="58" y="204" font-family="Menlo, SF Mono, monospace" font-size="11.5" fill="#93c5fd">Tesla T4 · Hardware GPU</text>
+
+    <!-- Chrome -->
+    <rect x="0" y="234" width="240" height="64" rx="12" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.2"/>
+    <!-- Browser window silhouette -->
+    <rect x="14" y="250" width="34" height="28" rx="4" fill="#0d0f12" stroke="#a1a1aa" stroke-width="1.4"/>
+    <line x1="14" y1="258" x2="48" y2="258" stroke="#3f3f46" stroke-width="1.2"/>
+    <circle cx="19" cy="254" r="1.4" fill="#ea4335"/>
+    <circle cx="24" cy="254" r="1.4" fill="#fbbc04"/>
+    <circle cx="29" cy="254" r="1.4" fill="#34a853"/>
+    <rect x="19" y="263" width="24" height="10" rx="2" fill="#1e242c"/>
+    <text x="58" y="264" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Chrome</text>
+    <text x="58" y="282" font-family="Menlo, SF Mono, monospace" font-size="11.5" fill="#d4d4d8">Isolated live browser</text>
+  </g>
+
+  <!-- Column 4: Time-Synced Signals -->
+  <g transform="translate(916, 200)">
+    <rect x="0" y="0" width="236" height="298" rx="16" fill="url(#cardGrad)" stroke="#2b3038" stroke-width="1.4"/>
+
+    <!-- Top Live badge -->
+    <rect x="14" y="18" width="108" height="22" rx="11" fill="#1c2712" stroke="#c6ff3a" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="26" cy="29" r="3.5" fill="#c6ff3a"/>
+    <text x="36" y="33" font-family="Menlo, SF Mono, monospace" font-size="10.2" font-weight="700" fill="#c6ff3a">60 FPS LIVE</text>
+    <text x="222" y="33" text-anchor="end" font-family="Menlo, SF Mono, monospace" font-size="9.5" fill="#9ca3af">H.264 / WebRTC</text>
+
+    <line x1="14" y1="54" x2="222" y2="54" stroke="#252931" stroke-width="1"/>
+
+    <!-- Playhead vertical sync indicator across all 5 lanes -->
+    <line x1="154" y1="68" x2="154" y2="258" stroke="#c6ff3a" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.9"/>
+    <polygon points="154,66 149,60 159,60" fill="#c6ff3a"/>
+
+    <!-- Lane 1: Video -->
+    <text x="16" y="84" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Video</text>
+    <text x="16" y="99" font-family="Menlo, SF Mono, monospace" font-size="9.5" fill="#a3e635">60 FPS WebRTC</text>
+    <rect x="114" y="75" width="108" height="20" rx="4" fill="#1a2214"/>
+    <rect x="116" y="77" width="36" height="16" rx="2.5" fill="#c6ff3a" fill-opacity="0.8"/>
+    <rect x="155" y="77" width="31" height="16" rx="2.5" fill="#c6ff3a" fill-opacity="0.62"/>
+    <rect x="189" y="77" width="31" height="16" rx="2.5" fill="#c6ff3a" fill-opacity="0.44"/>
+
+    <!-- Lane 2: UI Tree -->
+    <text x="16" y="123" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">UI Tree</text>
+    <text x="16" y="138" font-family="Menlo, SF Mono, monospace" font-size="9.5" fill="#2dd4bf">Structured nodes</text>
+    <rect x="114" y="114" width="108" height="20" rx="4" fill="#101d1d"/>
+    <rect x="118" y="118" width="22" height="12" rx="2" fill="#168f88"/>
+    <rect x="144" y="118" width="34" height="12" rx="2" fill="#168f88" fill-opacity="0.75"/>
+    <rect x="182" y="118" width="36" height="12" rx="2" fill="#168f88" fill-opacity="0.5"/>
+
+    <!-- Lane 3: Logs -->
+    <text x="16" y="162" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Logs</text>
+    <text x="16" y="177" font-family="Menlo, SF Mono, monospace" font-size="9.5" fill="#fbbf24">Device + app</text>
+    <rect x="114" y="153" width="108" height="20" rx="4" fill="#1f1b10"/>
+    <rect x="118" y="158" width="10" height="10" rx="1.5" fill="#f2a516"/>
+    <rect x="132" y="158" width="18" height="10" rx="1.5" fill="#f2a516" fill-opacity="0.8"/>
+    <rect x="154" y="158" width="15" height="10" rx="1.5" fill="#ff5c5c"/>
+    <rect x="173" y="158" width="45" height="10" rx="1.5" fill="#f2a516" fill-opacity="0.55"/>
+
+    <!-- Lane 4: Network -->
+    <text x="16" y="201" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Network</text>
+    <text x="16" y="216" font-family="Menlo, SF Mono, monospace" font-size="9.5" fill="#60a5fa">HTTP / WS</text>
+    <rect x="114" y="192" width="108" height="20" rx="4" fill="#111a26"/>
+    <rect x="120" y="197" width="30" height="10" rx="2" fill="#347cda"/>
+    <rect x="154" y="197" width="24" height="10" rx="2" fill="#60a5fa"/>
+    <rect x="182" y="197" width="34" height="10" rx="2" fill="#347cda" fill-opacity="0.65"/>
+
+    <!-- Lane 5: Audio -->
+    <text x="16" y="240" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Audio</text>
+    <text x="16" y="255" font-family="Menlo, SF Mono, monospace" font-size="9.5" fill="#a78bfa">Live waveform</text>
+    <rect x="114" y="231" width="108" height="20" rx="4" fill="#181424"/>
+    <g fill="#9085e9">
+      <rect x="120" y="239" width="3" height="4" rx="1"/>
+      <rect x="126" y="236" width="3" height="10" rx="1"/>
+      <rect x="132" y="234" width="3" height="14" rx="1"/>
+      <rect x="138" y="237" width="3" height="8" rx="1"/>
+      <rect x="144" y="235" width="3" height="12" rx="1"/>
+      <rect x="150" y="233" width="3" height="16" rx="1" fill="#c4b5fd"/>
+      <rect x="156" y="236" width="3" height="10" rx="1"/>
+      <rect x="162" y="234" width="3" height="14" rx="1"/>
+      <rect x="168" y="238" width="3" height="6" rx="1"/>
+      <rect x="174" y="235" width="3" height="12" rx="1"/>
+      <rect x="180" y="237" width="3" height="8" rx="1"/>
+      <rect x="186" y="234" width="3" height="14" rx="1"/>
+      <rect x="192" y="238" width="3" height="6" rx="1"/>
+      <rect x="198" y="236" width="3" height="10" rx="1"/>
+      <rect x="204" y="239" width="3" height="4" rx="1"/>
+      <rect x="210" y="238" width="3" height="6" rx="1"/>
+    </g>
+
+    <!-- Bottom sync note -->
+    <text x="118" y="285" text-anchor="middle" font-family="Menlo, SF Mono, monospace" font-size="10.2" fill="#9ca3af">1 clock · all lanes aligned</text>
+  </g>
+
+  <!-- Subtle bottom flow caption strip -->
+  <g transform="translate(48, 526)">
+    <rect x="0" y="0" width="1104" height="36" rx="9" fill="#101216" stroke="#22262e" stroke-width="1"/>
+    <circle cx="20" cy="18" r="3.5" fill="#c6ff3a"/>
+    <text x="34" y="22.5" font-family="Menlo, SF Mono, monospace" font-size="12" fill="#d1d5db">Live control + read-only watch links  ·  Checkpoints &amp; file transfer  ·  Co-driving (409)  ·  Full audit trail</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="48" y1="578" x2="1152" y2="578" stroke="#1f232a" stroke-width="1"/>
+  <text x="48" y="604" font-family="Menlo, SF Mono, monospace" font-size="12.5" font-weight="700" fill="#c6ff3a">duzz.ai</text>
+  <text x="118" y="604" font-family="Menlo, SF Mono, monospace" font-size="12.5" fill="#7c8594">·   console.duzz.ai   ·   mcp.duzz.ai/mcp</text>
+  <text x="1152" y="604" text-anchor="end" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#7c8594">Unified device &amp; signal plane for every agent</text>
+</svg>

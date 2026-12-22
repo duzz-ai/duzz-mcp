@@ -1,0 +1,81 @@
+# GitHub Actions: Mobile & Web PR Verification Gate with Duzz Remote MCP
+#
+# What this workflow demonstrates:
+#   1. Verifies live Duzz MCP OAuth 2.1 + CORS reachability in <1s using
+#      the zero-dependency `duzz-mcp-setup --doctor` CLI (no secrets needed).
+#   2. Builds your mobile artifact (example: Android debug APK) and uploads it.
+#   3. Runs an optional AI agent verification step (e.g. Claude Code / Codex CLI)
+#      connected to `https://mcp.duzz.ai/mcp` when credentials are configured in
+#      GitHub Actions Secrets (never committed to git or printed in logs).
+#
+# Adapt the build step and agent CLI command to match your repository and CI auth setup.
+
+name: Mobile PR Device Gate (Duzz MCP)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  duzz-mcp-preflight:
+    name: Duzz MCP OAuth Preflight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify live Duzz MCP OAuth 2.1 & CORS endpoints
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/duzz-ai/duzz-mcp/main/bin/duzz-mcp-setup.mjs -o /tmp/duzz-mcp-setup.mjs
+          node /tmp/duzz-mcp-setup.mjs --doctor --json
+
+  build-and-verify:
+    name: Build APK & Verify on Real/Cloud Device
+    needs: duzz-mcp-preflight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build staging Android APK (customize for your project)
+        run: |
+          echo "Replace this step with your build command, e.g.:"
+          echo "  ./gradlew assembleStagingDebug"
+          mkdir -p build/outputs/apk/staging
+          echo "placeholder" > build/outputs/apk/staging/app-staging.apk
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-staging-apk
+          path: build/outputs/apk/staging/app-staging.apk
+          retention-days: 7
+
+      # Optional: Run an MCP-capable coding agent in CI against https://mcp.duzz.ai/mcp.
+      # Store model / OAuth credentials strictly in GitHub Encrypted Secrets — never in logs.
+      - name: Run agent smoke verification (enabled when ANTHROPIC_API_KEY secret is set)
+        if: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APK_URL: ${{ vars.STAGING_APK_URL }}
+        run: |
+          cat <<'EOF' > /tmp/duzz-pr-prompt.txt
+          Verify PR #${{ github.event.pull_request.number }} using Duzz MCP (console_fleet + console_drive):
+          1. Call console_fleet(op="start", platform="android", wait_seconds=45, label="pr-${{ github.event.pull_request.number }}").
+          2. Install the staging build via console_fleet(op="install", session_id="<id>", app_url="$APK_URL", launch=true, wait_seconds=45).
+          3. Execute the critical smoke path in batched console_drive actions with observe=["screenshot", "ui_tree", "logs", "network", "vitals"].
+          4. Fail if vitals reports any crash/ANR or if any core API request returns HTTP 5xx.
+          5. Mint a read-only presigned view link with console_fleet(op="link", session_id="<id>", right="view", ttl_s=3600, embed=true).
+          6. Always release the device with console_fleet(op="end", session_id="<id>").
+          EOF
+          echo "Prompt prepared at /tmp/duzz-pr-prompt.txt"
+          echo "Wire your authenticated headless MCP runner (e.g. Claude Code / Codex CLI) here."

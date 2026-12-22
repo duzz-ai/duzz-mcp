@@ -1,0 +1,48 @@
+{
+  "name": "duzz-mcp-setup",
+  "version": "1.0.2",
+  "description": "Zero-dependency multi-client installer and live OAuth 2.1 doctor for Duzz Remote Devices MCP (https://mcp.duzz.ai/mcp)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "duzz-mcp-setup": "./bin/duzz-mcp-setup.mjs"
+  },
+  "files": [
+    "bin/duzz-mcp-setup.mjs",
+    "install.sh",
+    "configs/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/setup.test.mjs",
+    "doctor": "node ./bin/duzz-mcp-setup.mjs --doctor",
+    "dry-run": "node ./bin/duzz-mcp-setup.mjs --dry-run"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "duzz",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "ios",
+    "android",
+    "windows-gpu",
+    "remote-mcp",
+    "oauth"
+  ],
+  "homepage": "https://duzz.ai/devices-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duzz-ai/duzz-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/duzz-ai/duzz-mcp/issues"
+  }
+}
