@@ -5,6 +5,7 @@
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-0A66C2)](https://modelcontextprotocol.io)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE%20S256-16A34A)](docs/oauth-security.md)
 [![Install](https://img.shields.io/badge/Local%20Install-Zero-111827)](#quick-start)
+[![Glama MCP connector](https://glama.ai/mcp/connectors/ai.duzz/devices/badges/score.svg)](https://glama.ai/mcp/connectors/ai.duzz/devices)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Endpoint: `https://mcp.duzz.ai/mcp`** · **Devices MCP Hub: [duzz.ai/devices-mcp](https://duzz.ai/devices-mcp)** · **Benchmarks: [duzz.ai/benchmarks](https://duzz.ai/benchmarks)** · **Overview: [duzz.ai/mcp](https://duzz.ai/mcp)**
