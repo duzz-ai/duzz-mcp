@@ -11,6 +11,8 @@
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE%20S256-16A34A)](docs/oauth-security.md)
 [![Local Install](https://img.shields.io/badge/Local%20Install-Zero-111827)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-duzz-ai-duzz-mcp-bdc40d58/badge.svg)](https://www.tensorblock.co/mcp/servers/github-duzz-ai-duzz-mcp-bdc40d58)
+
 
 **Endpoint:** `https://mcp.duzz.ai/mcp` · **Devices Hub:** [duzz.ai/devices-mcp](https://duzz.ai/devices-mcp) · **Benchmarks:** [duzz.ai/benchmarks](https://duzz.ai/benchmarks) · **Interactive Explorer:** [duzz-ai.github.io/ddp-bench](https://duzz-ai.github.io/ddp-bench/) · **Benchmark Repo:** [duzz-ai/ddp-bench](https://github.com/duzz-ai/ddp-bench)
 
